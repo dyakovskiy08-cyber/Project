@@ -10,7 +10,7 @@
     <color name="white">#FFFFFFFF</color>
 
     <!-- Наши цвета для приложения -->
-    <color name="colorPrimary">#2196F3</color> <!-- Синий -->
+    <color name="colorPrimary">#1D2837</color> <!-- Синий -->
     <color name="colorPrimaryDark">#1976D2</color> <!-- Более темный синий -->
     <color name="colorAccent">#FF4081</color>   <!-- Розовый (для акцентов) -->
 
