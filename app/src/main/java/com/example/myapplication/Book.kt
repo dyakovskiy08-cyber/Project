@@ -9,6 +9,8 @@ data class Book(
     val title: String,
     val author: String,
     val description: String = "",
+    val totalPages: Int = 0,
+    val readPages: Int = 0,
     var isRead: Boolean = false,
-    val imageUri: String? = null // Ссылка на фото
+    val imageUri: String? = null
 ) : Parcelable
