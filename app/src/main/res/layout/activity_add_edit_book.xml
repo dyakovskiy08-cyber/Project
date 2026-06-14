@@ -1,196 +1,248 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/backgroundColor"
-    tools:context=".AddEditBookActivity">
+    android:fillViewport="true">
 
-    <com.google.android.material.appbar.AppBarLayout
-        android:id="@+id/appbarAddEdit"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
+        android:orientation="vertical"
+        android:padding="16dp">
 
-        <androidx.appcompat.widget.Toolbar
-            android:id="@+id/toolbarAddEdit"
-            android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize"
-            android:background="?attr/colorPrimary"
-            app:navigationIcon="@drawable/ic_arrow_back"
-            app:title="Добавить книгу"
-            app:titleTextColor="@color/white" />
+        <!-- ========================================= -->
+        <!-- ОБЛОЖКА -->
+        <!-- ========================================= -->
 
-    </com.google.android.material.appbar.AppBarLayout>
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="180dp"
+            android:layout_height="260dp"
+            android:layout_gravity="center"
+            app:cardCornerRadius="16dp">
 
-    <androidx.core.widget.NestedScrollView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+            <ImageView
+                android:id="@+id/imageBook"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/qqq" />
 
-        <androidx.constraintlayout.widget.ConstraintLayout
+        </com.google.android.material.card.MaterialCardView>
+
+        <Button
+            android:id="@+id/btnChooseImage"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:padding="16dp">
+            android:layout_marginTop="12dp"
+            android:text="Выбрать обложку" />
 
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardCover"
-                android:layout_width="140dp"
-                android:layout_height="200dp"
-                android:layout_marginTop="16dp"
-                app:cardCornerRadius="8dp"
-                app:cardElevation="4dp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent">
+        <!-- ========================================= -->
+        <!-- ОСНОВНАЯ ИНФОРМАЦИЯ -->
+        <!-- ========================================= -->
 
-                <ImageView
-                    android:id="@+id/imageBookCover"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:background="#EEEEEE"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/qqq" />
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp">
 
-            </com.google.android.material.card.MaterialCardView>
-
-            <TextView
-                android:id="@+id/textChangeCover"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="Нажмите, чтобы выбрать фото"
-                android:textColor="?attr/colorPrimary"
-                android:textSize="12sp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/cardCover" />
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/layoutTitle"
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:hint="Название книги"
-                app:layout_constraintTop_toBottomOf="@id/textChangeCover">
+                android:hint="Название книги" />
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/editTextBookTitle"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:inputType="textCapSentences" />
+        </com.google.android.material.textfield.TextInputLayout>
 
-            </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp">
 
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/layoutAuthor"
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etAuthor"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:hint="Автор"
-                app:layout_constraintTop_toBottomOf="@id/layoutTitle">
+                android:hint="Автор" />
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/editTextBookAuthor"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:inputType="textCapWords" />
+        </com.google.android.material.textfield.TextInputLayout>
 
-            </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp">
 
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/layoutTotalPages"
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:layout_marginEnd="6dp"
-                android:hint="Всего страниц"
-                app:layout_constraintEnd_toStartOf="@id/layoutReadPages"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/layoutAuthor">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/editTextTotalPages"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:inputType="number" />
-
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/layoutReadPages"
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="6dp"
-                android:hint="Прочитано"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toEndOf="@id/layoutTotalPages"
-                app:layout_constraintTop_toTopOf="@id/layoutTotalPages">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/editTextReadPages"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:inputType="number" />
-
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/layoutDescription"
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etGenre"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:hint="Жанр" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- ========================================= -->
+        <!-- ОПИСАНИЕ -->
+        <!-- ========================================= -->
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etDescription"
+                android:layout_width="match_parent"
+                android:layout_height="120dp"
+                android:gravity="top"
                 android:hint="Описание книги"
-                app:layout_constraintTop_toBottomOf="@id/layoutTotalPages">
+                android:inputType="textMultiLine" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- ========================================= -->
+        <!-- СТРАНИЦЫ -->
+        <!-- ========================================= -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1">
 
                 <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/editTextBookDescription"
+                    android:id="@+id/etPages"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:gravity="top"
-                    android:inputType="textMultiLine|textCapSentences"
-                    android:minLines="3" />
+                    android:hint="Всего"
+                    android:inputType="number" />
 
             </com.google.android.material.textfield.TextInputLayout>
 
-            <CheckBox
-                android:id="@+id/checkBoxRead"
-                android:layout_width="wrap_content"
+            <com.google.android.material.textfield.TextInputLayout
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="Книга прочитана"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/layoutDescription" />
+                android:layout_weight="1">
 
-            <Button
-                android:id="@+id/buttonSaveBook"
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etReadPages"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Прочитано"
+                    android:inputType="number" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+        </LinearLayout>
+
+        <!-- ========================================= -->
+        <!-- ПРОГРЕСС -->
+        <!-- ========================================= -->
+
+        <TextView
+            android:id="@+id/textProgressPercent"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Прогресс: 0%" />
+
+        <ProgressBar
+            android:id="@+id/progressBarReading"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="10dp"
+            android:layout_marginTop="4dp"
+            android:max="100" />
+
+        <!-- ========================================= -->
+        <!-- РЕЙТИНГ -->
+        <!-- ========================================= -->
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Оценка" />
+
+        <RatingBar
+            android:id="@+id/ratingBar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:numStars="5"
+            android:stepSize="0.5" />
+
+        <!-- ========================================= -->
+        <!-- ИЗБРАННОЕ -->
+        <!-- ========================================= -->
+
+        <CheckBox
+            android:id="@+id/checkFavorite"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Добавить в избранное" />
+
+        <!-- ========================================= -->
+        <!-- LITRES -->
+        <!-- ========================================= -->
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etLitresUrl"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:padding="12dp"
-                android:text="Сохранить"
-                app:layout_constraintTop_toBottomOf="@id/checkBoxRead" />
+                android:hint="Ссылка на книгу ЛитРес" />
 
-            <Button
-                android:id="@+id/buttonDeleteBook"
-                style="@style/Widget.MaterialComponents.Button.TextButton"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="Удалить"
-                android:textColor="#D32F2F"
-                android:visibility="gone"
-                app:layout_constraintTop_toBottomOf="@id/buttonSaveBook"
-                tools:visibility="visible" />
+        </com.google.android.material.textfield.TextInputLayout>
 
-        </androidx.constraintlayout.widget.ConstraintLayout>
+        <Button
+            android:id="@+id/btnLoadLitres"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Загрузить данные" />
 
-    </androidx.core.widget.NestedScrollView>
+        <!-- ========================================= -->
+        <!-- ФАЙЛ КНИГИ -->
+        <!-- ========================================= -->
 
-</androidx.coordinatorlayout.widget.CoordinatorLayout>
+        <Button
+            android:id="@+id/btnChooseBookFile"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Выбрать EPUB / PDF / FB2" />
+
+        <TextView
+            android:id="@+id/textSelectedFile"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Файл не выбран" />
+
+        <!-- ========================================= -->
+        <!-- КНОПКИ -->
+        <!-- ========================================= -->
+
+        <Button
+            android:id="@+id/btnSave"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Сохранить" />
+
+        <Button
+            android:id="@+id/btnDelete"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Удалить книгу" />
+
+    </LinearLayout>
+
+</ScrollView>

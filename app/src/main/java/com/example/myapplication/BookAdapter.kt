@@ -1,96 +1,167 @@
 package com.example.myapplication
 
-import android.content.Context
-import android.net.Uri
+import android.annotation.SuppressLint
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.BaseAdapter
-import android.widget.ImageView
+import android.widget.ImageButton
+import android.widget.ProgressBar
 import android.widget.TextView
+import androidx.recyclerview.widget.RecyclerView
 
 class BookAdapter(
-    private val context: Context,
-    private var books: List<Book>
-) : BaseAdapter() {
+    private val onBookClick: (Book) -> Unit,
+    private val onFavoriteClick: (Book) -> Unit
+) : RecyclerView.Adapter<BookAdapter.BookViewHolder>() {
 
-    private var filteredBooks: List<Book> = books
+    // =========================================
+    // ДАННЫЕ
+    // =========================================
 
-    override fun getCount(): Int = filteredBooks.size
+    private val books = mutableListOf<Book>()
 
-    override fun getItem(position: Int): Any = filteredBooks[position]
+    // =========================================
+    // VIEW HOLDER
+    // =========================================
 
-    override fun getItemId(position: Int): Long = filteredBooks[position].id
+    inner class BookViewHolder(
+        itemView: View
+    ) : RecyclerView.ViewHolder(itemView) {
 
-    override fun getView(position: Int, convertView: View?, parent: ViewGroup?): View {
-        val view = convertView ?: LayoutInflater.from(context).inflate(
-            R.layout.list_item_book,
-            parent,
-            false
-        )
+        val title: TextView =
+            itemView.findViewById(R.id.textBookTitle)
 
-        val book = filteredBooks[position]
+        val author: TextView =
+            itemView.findViewById(R.id.textBookAuthor)
 
-        val title: TextView = view.findViewById(R.id.textBookTitle)
-        val author: TextView = view.findViewById(R.id.textBookAuthor)
-        val status: TextView = view.findViewById(R.id.textBookReadStatus)
-        val pages: TextView = view.findViewById(R.id.textBookPages)
-        val description: TextView = view.findViewById(R.id.textBookDescription)
-        val image: ImageView = view.findViewById(R.id.imgSmallCover)
+        val genre: TextView =
+            itemView.findViewById(R.id.textBookGenre)
 
-        title.text = book.title
-        author.text = book.author
+        val progressText: TextView =
+            itemView.findViewById(R.id.textBookPages)
 
-        status.text = if (book.isRead) "Прочитано" else "Не прочитано"
-        status.setTextColor(
-            if (book.isRead) {
-                0xFF4CAF50.toInt()
+        val status: TextView =
+            itemView.findViewById(R.id.textBookStatus)
+
+        val rating: TextView =
+            itemView.findViewById(R.id.textBookRating)
+
+        val progressBar: ProgressBar =
+            itemView.findViewById(R.id.bookProgressBar)
+
+        val favoriteButton: ImageButton =
+            itemView.findViewById(R.id.btnFavorite)
+    }
+
+    // =========================================
+    // СОЗДАНИЕ VIEW HOLDER
+    // =========================================
+
+    override fun onCreateViewHolder(
+        parent: ViewGroup,
+        viewType: Int
+    ): BookViewHolder {
+
+        val view = LayoutInflater
+            .from(parent.context)
+            .inflate(
+                R.layout.list_item_book,
+                parent,
+                false
+            )
+
+        return BookViewHolder(view)
+    }
+
+    // =========================================
+    // ЗАПОЛНЕНИЕ ЭЛЕМЕНТА СПИСКА
+    // =========================================
+
+    @SuppressLint("SetTextI18n")
+    override fun onBindViewHolder(
+        holder: BookViewHolder,
+        position: Int
+    ) {
+
+        val book = books[position]
+
+        holder.title.text =
+            book.title
+
+        holder.author.text =
+            book.author.ifBlank {
+                "Автор неизвестен"
+            }
+
+        holder.genre.text =
+            book.genre.ifBlank {
+                "Жанр не указан"
+            }
+
+        holder.status.text =
+            book.status
+
+        holder.rating.text =
+            "⭐ ${book.rating}"
+
+        holder.progressText.text =
+            "${book.readPages}/${book.totalPages} стр. (${book.progressPercent}%)"
+
+        holder.progressBar.progress =
+            book.progressPercent
+
+        // =========================================
+        // ИЗБРАННОЕ
+        // =========================================
+
+        holder.favoriteButton.setImageResource(
+            if (book.favorite) {
+                android.R.drawable.btn_star_big_on
             } else {
-                0xFFF44336.toInt()
+                android.R.drawable.btn_star_big_off
             }
         )
 
-        pages.text = if (book.totalPages > 0) {
-            "Страницы: ${book.readPages} из ${book.totalPages}"
-        } else {
-            "Страницы не указаны"
+        // =========================================
+        // ОБРАБОТКА НАЖАТИЙ
+        // =========================================
+
+        holder.itemView.setOnClickListener {
+            onBookClick(book)
         }
 
-        if (book.description.isNotEmpty()) {
-            description.visibility = View.VISIBLE
-            description.text = book.description
-        } else {
-            description.visibility = View.GONE
+        holder.favoriteButton.setOnClickListener {
+            onFavoriteClick(book)
         }
-
-        if (book.imageUri != null) {
-            image.setImageURI(Uri.parse(book.imageUri))
-        } else {
-            image.setImageResource(R.drawable.qqq)
-        }
-
-        return view
     }
 
-    fun updateBooks(newBooks: List<Book>) {
-        books = newBooks
-        filteredBooks = newBooks
+    // =========================================
+    // КОЛИЧЕСТВО ЭЛЕМЕНТОВ
+    // =========================================
+
+    override fun getItemCount(): Int =
+        books.size
+
+    // =========================================
+    // ОБНОВЛЕНИЕ СПИСКА
+    // =========================================
+
+    @SuppressLint("NotifyDataSetChanged")
+    fun submitList(
+        newBooks: List<Book>
+    ) {
+
+        books.clear()
+        books.addAll(newBooks)
+
         notifyDataSetChanged()
     }
 
-    fun filter(query: String) {
-        val searchText = query.trim()
+    // =========================================
+    // ПОЛУЧИТЬ КНИГУ ПО ПОЗИЦИИ
+    // =========================================
 
-        filteredBooks = if (searchText.isEmpty()) {
-            books
-        } else {
-            books.filter { book ->
-                book.title.contains(searchText, ignoreCase = true) ||
-                        book.author.contains(searchText, ignoreCase = true) ||
-                        book.description.contains(searchText, ignoreCase = true)
-            }
-        }
-
-        notifyDataSetChanged()
-    }
+    fun getBook(
+        position: Int
+    ): Book = books[position]
 }

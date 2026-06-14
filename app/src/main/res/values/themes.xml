@@ -1,46 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.MyApplication" parent="Theme.Material3.DayNight.NoActionBar"> <!-- Используем Material 3 -->
-        <!-- Customize your light theme here. -->
-        <item name="colorPrimary">@color/colorPrimary</item>
-        <item name="colorPrimaryVariant">@color/colorPrimaryDark</item>
-        <item name="colorOnPrimary">@color/white</item>
 
-        <item name="colorSecondary">@color/colorAccent</item>
-        <item name="colorSecondaryVariant">@color/colorAccent</item>
-        <item name="colorOnSecondary">@color/white</item>
+    <!-- ========================================= -->
+    <!-- БАЗОВАЯ ТЕМА ПРИЛОЖЕНИЯ -->
+    <!-- ========================================= -->
 
-        <item name="android:colorBackground">@color/backgroundColor</item>
-        <item name="colorSurface">@color/white</item>
-        <item name="colorOnSurface">@color/textColorPrimary</item>
+    <style
+        name="Base.Theme.MyApplication"
+        parent="Theme.Material3.DayNight.NoActionBar">
 
-        <item name="android:textColorPrimary">@color/textColorPrimary</item>
-        <item name="android:textColorSecondary">@color/textColorSecondary</item>
+        <!-- Основные цвета -->
 
-        <item name="buttonStyle">@style/Widget.AppCompat.Button</item> <!-- Стандартный стиль кнопок -->
-        <item name="android:buttonStyle">@style/Widget.AppCompat.Button</item> <!-- Для Material Buttons -->
+        <item name="colorPrimary">
+            @color/theme_primary
+        </item>
 
-        <!-- Цвет текста в статусной строке -->
-        <item name="android:statusBarColor">?attr/colorPrimaryVariant</item>
+        <item name="colorSecondary">
+            @color/theme_secondary
+        </item>
+
+        <!-- Цвет текста на основных элементах -->
+
+        <item name="colorOnPrimary">
+            @color/white
+        </item>
+
+        <item name="colorOnSecondary">
+            @color/black
+        </item>
+
+        <!-- Фон приложения -->
+
+        <item name="android:colorBackground">
+            @color/theme_background
+        </item>
+
+        <!-- Поверхности карточек -->
+
+        <item name="colorSurface">
+            @color/white
+        </item>
+
+        <item name="colorOnSurface">
+            @color/textColorPrimary
+        </item>
+
+        <!-- Цвета текста -->
+
+        <item name="android:textColorPrimary">
+            @color/textColorPrimary
+        </item>
+
+        <item name="android:textColorSecondary">
+            @color/textColorSecondary
+        </item>
+
+        <!-- Статус бар -->
+
+        <item name="android:statusBarColor">
+            @color/theme_primary
+        </item>
+
+        <!-- Кнопки -->
+
+        <item name="buttonStyle">
+            @style/ButtonStyle
+        </item>
+
+        <item name="android:buttonStyle">
+            @style/ButtonStyle
+        </item>
+
     </style>
 
-    <style name="Theme.MyApplication" parent="Base.Theme.MyApplication" />
+    <!-- ========================================= -->
+    <!-- ОСНОВНАЯ ТЕМА ПРИЛОЖЕНИЯ -->
+    <!-- ========================================= -->
 
-    <!-- Стиль для текстовых полей ввода -->
-    <style name="EditTextStyle" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
-        <item name="android:textColor">@color/textColorPrimary</item>
-        <item name="hintTextColor">@color/textColorSecondary</item>
-        <item name="boxStrokeColor">@color/colorPrimary</item>
-        <item name="boxStrokeWidth">1dp</item>
-        <item name="android:textSize">16sp</item>
-        <item name="android:layout_marginBottom">8dp</item>
+    <style
+        name="Theme.MyApplication"
+        parent="Base.Theme.MyApplication">
+
+        <!-- Глобальный шрифт -->
+
+        <item name="android:fontFamily">
+            @font/montserrat_regular
+        </item>
+
+        <item name="fontFamily">
+            @font/montserrat_regular
+        </item>
+
     </style>
 
-    <!-- Стиль для кнопок -->
-    <style name="ButtonStyle" parent="Widget.MaterialComponents.Button">
-        <item name="android:textColor">@color/textColorPrimary</item>
-        <item name="backgroundTint">@color/buttonBackground</item>
-        <item name="cornerRadius">8dp</item>
-        <item name="android:layout_margin">4dp</item>
+    <!-- ========================================= -->
+    <!-- СТИЛЬ ТЕКСТОВЫХ ПОЛЕЙ -->
+    <!-- ========================================= -->
+
+    <style
+        name="EditTextStyle"
+        parent="Widget.Material3.TextInputLayout.OutlinedBox">
+
+        <item name="android:textColor">
+            @color/textColorPrimary
+        </item>
+
+        <item name="hintTextColor">
+            @color/textColorSecondary
+        </item>
+
+        <item name="boxStrokeColor">
+            @color/theme_primary
+        </item>
+
+        <item name="boxStrokeWidth">
+            1dp
+        </item>
+
+        <item name="android:textSize">
+            16sp
+        </item>
+
+        <item name="android:layout_marginBottom">
+            8dp
+        </item>
+
     </style>
+
+    <!-- ========================================= -->
+    <!-- СТИЛЬ КНОПОК -->
+    <!-- ========================================= -->
+
+    <style
+        name="ButtonStyle"
+        parent="Widget.Material3.Button">
+
+        <item name="android:textColor">
+            @color/white
+        </item>
+
+        <item name="backgroundTint">
+            @color/theme_primary
+        </item>
+
+        <item name="cornerRadius">
+            12dp
+        </item>
+
+        <item name="android:layout_margin">
+            4dp
+        </item>
+
+    </style>
+
 </resources>
